@@ -157,6 +157,14 @@ footer.ft .fl a:hover::after,footer.ft .fl a:focus-visible::after{border-color:#
 @media(max-width:760px){#home .sf .f1{width:112%;margin-left:-6%}}
 @media(prefers-reduced-motion:reduce){#home .sf img{transition:none}}
 .cards>.card:only-child{grid-column:1/-1;justify-self:center;width:100%;max-width:400px}@media(max-width:760px){.cards>.card:only-child{max-width:none}}
+/* 農園だよりの記事 */
+.rd img.f{aspect-ratio:4/3}
+.rd .ld{font-size:clamp(20px,2.1vw,26px);line-height:1.9;letter-spacing:.06em;margin:clamp(36px,4vw,52px) 0 26px}.rd .ld .sp{display:none}
+.rd p a{color:var(--red);border-bottom:1px solid}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:44px 0}.duo figure{margin:0}.duo figure+figure{margin-top:36px}.duo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px}.duo figcaption{margin-top:10px;font-size:13px;letter-spacing:.06em;color:#756b63}
+.bye{display:flex;align-items:center;justify-content:center;gap:34px;margin-top:60px}.rd .bye p{margin:0;font-size:18px;line-height:2}
+.bye .hy{position:relative;flex:none;width:130px;aspect-ratio:1021/1540;transform-origin:50% 97%;animation:hy 3.8s ease-in-out infinite}
+@media(max-width:760px){.rd .ld .sp{display:inline}.duo{gap:12px;margin:34px 0}.duo figure+figure{margin-top:22px}.duo img{border-radius:16px}.duo figcaption{font-size:12px}.bye{margin-top:44px}.bye .hy{display:none}.rd .bye p{font-size:16px;text-align:center}}
 /* うすい足あと */
 body{position:relative}.tr{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip}.sub .tr{display:none}.tr svg{position:absolute;left:0;top:0;width:100%;height:100%;fill:#e0a994}.tr svg>g{opacity:0;transition:opacity .7s}.tr svg>g.on{opacity:.3}
 </style>
@@ -206,14 +214,14 @@ body{position:relative}.tr{position:absolute;inset:0;z-index:-1;pointer-events:n
 <script>{
 /* 農園だよりの記事。新しいものを上に足します。photo に画像の場所を入れると写真が出ます。text が空の間は、一覧にタイトルだけ出ます */
 const arts=[
-{id:'homepage',date:'2026.12.26',title:'ホームページができました。',photo:'img/top.webp',text:['柊ファームのホームページができました。','わたしたちのことや、トマトのこと、トマトができるまでの様子を、写真と一緒にご紹介しています。','ページのいちばん下では、トマトの靴をはいた男の子が畑を歩いています。遠くの丘にいる牛と羊も、ぜひ見つけてみてください。','この「農園だより」では、畑の様子や阿蘇の季節、トマトの販売のお知らせをお届けしていきます。','これからも、柊ファームをよろしくお願いいたします。']}
+{id:'homepage',date:'2026.12.26',title:'ホームページができました。',photo:'img/top.webp',text:['<p class="ld">はじめまして。<br>阿蘇でトマトを育てている、<br class="sp">柊ファームです。</p>','このたび、ホームページができました。畑のこと、トマトのこと、毎日の仕事のことを、ここで少しずつお伝えしていきます。','<div class="duo"><figure><img src="img/r-seed-l.webp" alt="葉に水滴をつけたトマトの苗"><figcaption>植えたばかりの苗</figcaption></figure><figure><img src="img/r-care-l.webp" alt="黄色い花が咲いたトマトのハウス"><figcaption>花でいっぱいのハウス</figcaption></figure></div>','土を耕し、苗を植え、花が咲いて、夏から秋に真っ赤な実がなります。畑の一年は、<a href="#process">トマトができるまで</a>のページで、写真と一緒にご紹介しています。','ページのいちばん下では、トマトの靴をはいた男の子が、のんびり畑を歩いています。遠くの丘には、牛と羊も。よかったら探してみてください。','この「農園だより」では、畑の様子や阿蘇の季節、トマトの販売のお知らせをお届けします。','<div class="bye"><div class="hy" aria-hidden="true"><img class="hl" src="img/yo-l.webp" alt=""><img class="hr" src="img/yo-r.webp" alt=""><img src="img/yo-body.webp" alt=""><img class="yn" src="img/yo-blink.webp" alt=""></div><p>これからも、柊ファームを<br>よろしくお願いいたします。</p></div>']}
 ];
 const $=i=>document.getElementById(i),pic=a=>a.photo?`<img class="f" src="${a.photo}" alt="">`:`<div class="np"><img src="img/chara.webp" alt=""></div>`;
 const card=a=>{const t=a.text.length?'a':'div';return `<${t} class="card"${t==='a'?` href="#tayori-${a.id}"`:''}>${pic(a)}<div><time>${a.date}</time><h3>${a.title}</h3></div></${t}>`},buy=document.querySelector('.buy').outerHTML;
 function show(){
   const h=location.hash.slice(1),t=/^tayori(-|$)/.test(h),q=/^process(-|$)/.test(h);
   document.body.classList.toggle('sub',t||q);$('home').hidden=t||q;$('v-tayori').hidden=!t;$('v-process').hidden=!q;
-  if(t){const a=arts.find(x=>'tayori-'+x.id===h&&x.text.length),ot=arts.filter(x=>x!==a&&x.text.length).slice(0,2);$('tv').innerHTML=a?`<article class="rd"><time>${a.date}</time><h3>${a.title}</h3>${pic(a)}${a.text.map(p=>`<p>${p}</p>`).join('')}</article>${buy}${ot.length?`<h3 class="ot">ほかのたより</h3><div class="cards two">${ot.map(card).join('')}</div>`:''}<a class="go" href="#tayori">農園だよりの一覧へ</a>`:`<div class="cards">${arts.map(card).join('')}</div>`}
+  if(t){const a=arts.find(x=>'tayori-'+x.id===h&&x.text.length),ot=arts.filter(x=>x!==a&&x.text.length).slice(0,2);$('tv').innerHTML=a?`<article class="rd"><time>${a.date}</time><h3>${a.title}</h3>${pic(a)}${a.text.map(p=>/^<(p|div)/.test(p)?p:`<p>${p}</p>`).join('')}</article>${buy}${ot.length?`<h3 class="ot">ほかのたより</h3><div class="cards two">${ot.map(card).join('')}</div>`:''}<a class="go" href="#tayori">農園だよりの一覧へ</a>`:`<div class="cards">${arts.map(card).join('')}</div>`}
   const e=q?$('ps-'+h.slice(8)):!t&&h?$(h):0;
   e?e.scrollIntoView({behavior:q?'instant':'smooth'}):scrollTo({top:0,behavior:'instant'});
 }
