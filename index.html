@@ -156,6 +156,7 @@ footer.ft .fl a:hover::after,footer.ft .fl a:focus-visible::after{border-color:#
 #home .sf.wait img{transition:none;opacity:0;filter:blur(18px);transform:scale(1.04)}
 @media(max-width:760px){#home .sf .f1{width:112%;margin-left:-6%}}
 @media(prefers-reduced-motion:reduce){#home .sf img{transition:none}}
+.cards>.card:only-child{grid-column:1/-1;justify-self:center;width:100%;max-width:400px}@media(max-width:760px){.cards>.card:only-child{max-width:none}}
 /* うすい足あと */
 body{position:relative}.tr{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip}.sub .tr{display:none}.tr svg{position:absolute;left:0;top:0;width:100%;height:100%;fill:#e0a994}.tr svg>g{opacity:0;transition:opacity .7s}.tr svg>g.on{opacity:.3}
 </style>
@@ -205,10 +206,7 @@ body{position:relative}.tr{position:absolute;inset:0;z-index:-1;pointer-events:n
 <script>{
 /* 農園だよりの記事。新しいものを上に足します。photo に画像の場所を入れると写真が出ます。text が空の間は、一覧にタイトルだけ出ます */
 const arts=[
-{id:'homepage',date:'2026.12.26',title:'ホームページができました。',photo:'img/top.webp',text:['柊ファームのホームページができました。','わたしたちのことや、トマトのこと、トマトができるまでの様子を、写真と一緒にご紹介しています。','ページのいちばん下では、トマトの靴をはいた男の子が畑を歩いています。遠くの丘にいる牛と羊も、ぜひ見つけてみてください。','この「農園だより」では、畑の様子や阿蘇の季節、トマトの販売のお知らせをお届けしていきます。','これからも、柊ファームをよろしくお願いいたします。']},
-{id:'season',date:'2026.11.20',title:'今シーズンの収穫販売は終了いたしました。',photo:'img/p-box.webp',text:['今シーズンの収穫と販売は、終了いたしました。','柊ファームのトマトをお選びいただき、ありがとうございました。','来シーズンの販売が決まりましたら、このページでお知らせします。']},
-{id:'letter',date:'2026.10.10',title:'お客様よりお手紙をいただきました。',photo:'',text:[]},
-{id:'aso',date:'2026.09.28',title:'最近の阿蘇をお届けします。',photo:'',text:[]}
+{id:'homepage',date:'2026.12.26',title:'ホームページができました。',photo:'img/top.webp',text:['柊ファームのホームページができました。','わたしたちのことや、トマトのこと、トマトができるまでの様子を、写真と一緒にご紹介しています。','ページのいちばん下では、トマトの靴をはいた男の子が畑を歩いています。遠くの丘にいる牛と羊も、ぜひ見つけてみてください。','この「農園だより」では、畑の様子や阿蘇の季節、トマトの販売のお知らせをお届けしていきます。','これからも、柊ファームをよろしくお願いいたします。']}
 ];
 const $=i=>document.getElementById(i),pic=a=>a.photo?`<img class="f" src="${a.photo}" alt="">`:`<div class="np"><img src="img/chara.webp" alt=""></div>`;
 const card=a=>{const t=a.text.length?'a':'div';return `<${t} class="card"${t==='a'?` href="#tayori-${a.id}"`:''}>${pic(a)}<div><time>${a.date}</time><h3>${a.title}</h3></div></${t}>`},buy=document.querySelector('.buy').outerHTML;
