@@ -142,6 +142,14 @@ footer.ft .fl a::after{content:"";width:7px;height:7px;flex:none;border:solid va
 footer.ft .fl a:hover,footer.ft .fl a:focus-visible{background:var(--red);color:#fff;transform:translateY(-3px)}
 footer.ft .fl a:hover::after,footer.ft .fl a:focus-visible::after{border-color:#fff}
 @media(max-width:940px){footer.ft .fl{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;width:min(100% - 36px,480px)}footer.ft .fl a{padding:0 4px;font-size:clamp(12px,3.6vw,15px);gap:7px;min-height:56px;letter-spacing:.02em}}
+/* わたしたちのこと：手を振るあの子 */
+.ph.hey{aspect-ratio:auto}.hy{position:relative;width:min(86%,370px);margin:0 auto;aspect-ratio:1390/2000;transform-origin:50% 97%;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:hy 3.6s ease-in-out infinite}
+.hy>*{position:absolute;inset:0;width:100%;height:100%}.hy .ha{overflow:visible;max-width:none}.hf{transform-origin:1060px 1046px;transform:rotate(12deg);animation:hf 3.6s ease-in-out infinite}.hh{transform-origin:1142px 875px;animation:hh 3.6s ease-in-out infinite}
+.yn,.yw{opacity:0}.yn{animation:kn 4.6s infinite}.hy.laugh .yw{opacity:1}.hy.laugh .yn{animation:none}
+@keyframes hf{0%,64%,100%{transform:rotate(12deg)}8%,24%,40%,56%{transform:rotate(27deg)}16%,32%,48%{transform:rotate(3deg)}}
+@keyframes hh{0%,66%,100%{transform:rotate(0)}10%,26%,42%,58%{transform:rotate(10deg)}18%,34%,50%{transform:rotate(-10deg)}}
+@keyframes hy{0%,66%,100%{transform:rotate(0)}14%,46%{transform:rotate(.9deg)}30%,60%{transform:rotate(-.7deg)}}
+@media(max-width:760px){.hy{width:min(78%,300px)}}
 /* うすい足あと */
 body{position:relative}.tr{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip}.sub .tr{display:none}.tr svg{position:absolute;left:0;top:0;width:100%;height:100%;fill:#e0a994}.tr svg>g{opacity:0;transition:opacity .7s}.tr svg>g.on{opacity:.3}
 </style>
@@ -158,7 +166,7 @@ body{position:relative}.tr{position:absolute;inset:0;z-index:-1;pointer-events:n
 .note{text-align:center;font-size:13px;padding:0 20px 70px}
 @media(max-width:760px){.us{grid-template-columns:1fr auto;gap:44px 20px;padding:0 24px}.ph{grid-column:1/3;width:min(82%,400px);margin:auto}.us h2{order:2}.us>div:nth-child(2){align-self:start}}
 </style>
-<section class="us" id="us"><div class="ph"><img src="img/us.webp" alt="トラクターのある農園に立つ、柊ファームの夫婦"></div>
+<section class="us" id="us"><div class="ph hey"><div class="hy" id="hy" role="img" aria-label="手を振る、柊ファームのキャラクター"><svg class="ha" viewBox="0 0 1390 2000" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#1c1414"><path stroke-width="108" d="M880 1006C950 1016 1000 1046 1060 1046"/><g class="hf"><path stroke-width="106" d="M1060 1046C1108 1046 1132 985 1142 880"/><g class="hh"><path stroke-width="150" d="M1150 806V796"/><path stroke-width="63" d="M1150 800L1033 784M1150 800L1072 674M1150 800L1131 641M1150 800L1198 654M1150 800L1243 701"/></g></g></g><g stroke="#f4d8c7"><path stroke-width="86" d="M880 1006C950 1016 1000 1046 1060 1046"/><g class="hf"><path stroke-width="84" d="M1060 1046C1108 1046 1132 985 1142 880"/><g class="hh"><path stroke-width="128" d="M1150 806V796"/><path stroke-width="41" d="M1150 800L1033 784M1150 800L1072 674M1150 800L1131 641M1150 800L1198 654M1150 800L1243 701"/></g></g></g><g class="hf"><g class="hh"><path stroke="#1c1414" stroke-width="10" d="M1118 836C1130 818 1150 808 1174 810"/></g></g></g></svg><img src="img/hi-body.webp" alt=""><img class="yn" src="img/hi-blink.webp" alt=""><img class="yw" src="img/hi-laugh.webp" alt=""></div></div>
 <div><p class="ld">家族みんなが<br>思わず笑顔になる<br>トマトを届けたい。</p><p>熊本・阿蘇の大自然に囲まれた、柊ファーム。雄大な山々、澄んだ空気、降り注ぐ太陽。豊かな自然の恵みを受けながら、日々トマトを育てています。</p><p>阿蘇は、大きなカルデラに抱かれた高原のまち。夏でも朝晩は涼しく、昼と夜の気温の差があります。畑に出れば、目の前には阿蘇の山々。この景色の中で、トマトはゆっくりと色づいていきます。</p><p>大切にしているのは、自然と向き合い、トマトと向き合うこと。農薬はできるだけ使わず、阿蘇の水と空気、土の力を生かして、愛情を込めて育てています。</p><p>トマトの様子は、毎日少しずつちがいます。葉の色、茎の太さ、実のつき方。ハウスをまわって一本ずつ見ながら、その日に必要なお世話をしています。</p><p>毎日の食卓に、ちょっとした幸せを。阿蘇から、みなさんのもとへお届けします。</p></div><h2>わたしたちのこと<span class="en">ABOUT US</span></h2></section>
 <style>
 .us.r{grid-template-columns:auto 5fr 5fr}.us.r h2 .en{margin:0 12px 0 0}.us.r .ph .s{right:auto;left:-9%}.ph .s.p{background:var(--bg);padding:8px;width:38%}.ph .s.p img{width:100%;height:100%;object-fit:cover;border-radius:50%/45% 45% 55% 55%}.us.r>h2{order:0}
@@ -244,6 +252,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wk=document.que
 const laugh=(k,ms=2200)=>{k.classList.add('laugh');clearTimeout(k.t);k.t=setTimeout(()=>k.classList.remove('laugh'),ms)};
 let x=.5,dir=-1,stop=0,goal=.3,last=0,seen=false;
 const put=()=>{const w=ft.clientWidth,y=0;wk.style.transform=`translate(${x*w}px,${y}px)`;wk.firstChild.style.transform=dir>0?'scaleX(-1)':''};
+$('hy').onclick=()=>laugh($('hy'));
 const rest=ms=>{stop=performance.now()+ms;wk.classList.remove('walk');laugh(wk,ms-300)};
 wk.onclick=()=>rest(2300);
 function step(t){
