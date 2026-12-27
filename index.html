@@ -136,7 +136,12 @@ b.nb{display:block;height:auto;line-height:0;margin:0 0 12px}#home b.nb img,#v-p
 @media(max-width:700px){.kt{animation-duration:80s}}
 @media(prefers-reduced-motion:reduce){.kt{transform:translateX(640%)}}
 /* 送信ボタンと下のメニューの間 */
-footer.ft .fl{margin-top:clamp(72px,7vw,100px)}
+footer.ft .fl{margin-top:clamp(72px,7vw,100px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:min(100% - 48px,900px);margin-left:auto;margin-right:auto;padding:0}
+footer.ft .fl a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 10px;background:#fff;border-radius:99px;font-size:15px;line-height:1.4;letter-spacing:.04em;white-space:nowrap;transition:background .25s,color .25s,transform .25s}
+footer.ft .fl a::after{content:"";width:7px;height:7px;flex:none;border:solid var(--red);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);transition:border-color .25s}
+footer.ft .fl a:hover,footer.ft .fl a:focus-visible{background:var(--red);color:#fff;transform:translateY(-3px)}
+footer.ft .fl a:hover::after,footer.ft .fl a:focus-visible::after{border-color:#fff}
+@media(max-width:940px){footer.ft .fl{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;width:min(100% - 36px,480px)}footer.ft .fl a{padding:0 4px;font-size:clamp(12px,3.6vw,15px);gap:7px;min-height:56px;letter-spacing:.02em}}
 /* うすい足あと */
 body{position:relative}.tr{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip}.sub .tr{display:none}.tr svg{position:absolute;left:0;top:0;width:100%;height:100%;fill:#e0a994}.tr svg>g{opacity:0;transition:opacity .7s}.tr svg>g.on{opacity:.3}
 </style>
