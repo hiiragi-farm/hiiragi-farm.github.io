@@ -145,11 +145,11 @@ footer.ft .fl a:hover::after,footer.ft .fl a:focus-visible::after{border-color:#
 /* わたしたちのこと：両手を振るあの子 */
 .ph.hey{aspect-ratio:auto}#home .hy{position:relative;width:min(92%,390px);margin:0 auto;aspect-ratio:1021/1540;transform-origin:50% 97%;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:hy 3.8s ease-in-out infinite}
 .hy>img{position:absolute;inset:0;width:100%;height:100%}.hl{transform-origin:30.8% 47.9%;transform:rotate(-4deg);animation:hl 3.8s ease-in-out infinite}.hr{transform-origin:66.4% 47.4%;transform:rotate(4deg);animation:hr 3.8s ease-in-out infinite}
-.yn,.yw{opacity:0}.yn{animation:kn 4.6s infinite}.hy.laugh .yw{opacity:1}.hy.laugh .yn{animation:none}
+.yn,.yw{opacity:0}.yn{animation:yn 4.6s step-end infinite}@keyframes yn{0%{opacity:0}94%{opacity:1}97.2%{opacity:0}}.hy.laugh .yw{opacity:1}.hy.laugh .yn{animation:none}
 @keyframes hl{0%,72%,100%{transform:rotate(-4deg)}9%,27%,45%,63%{transform:rotate(-17deg)}18%,36%,54%{transform:rotate(3deg)}}
 @keyframes hr{0%,72%,100%{transform:rotate(4deg)}9%,27%,45%,63%{transform:rotate(17deg)}18%,36%,54%{transform:rotate(-3deg)}}
 @keyframes hy{0%,72%,100%{transform:none}18%,54%{transform:rotate(.8deg)}36%{transform:rotate(-.8deg)}}
-@media(max-width:760px){#home .hy{width:min(84%,300px)}}
+@media(max-width:760px){#home .ph.hey{display:none}}
 /* トマトのこと：ふちが紙にとける写真 */
 #home .ph.sf{aspect-ratio:auto}#home .sf img{display:block;height:auto;border-radius:0;object-fit:fill;transition:opacity 2.2s ease,filter 2.2s ease,transform 2.6s cubic-bezier(.2,.7,.2,1)}
 #home .sf .f1{width:124%;max-width:none;margin:-9% 0 0 -12%}
